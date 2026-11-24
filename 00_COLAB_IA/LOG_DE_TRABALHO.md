@@ -6,6 +6,24 @@ TL;DR: C0, C1 e C3 concluídas (CI verde no GitHub); C2 validada e revisada; C4 
 
 Formato: entrada nova no topo, sem apagar as anteriores. Cada entrada termina com "Estado p/ próximo agente". Horários em America/Sao_Paulo (UTC-03:00).
 
+## 2026-11-24 15:14 — Claude — Variables gravadas e PR #2 aberto (CI em andamento)
+
+Pedido do usuário: "Sim, publicar". A pergunta era se eu publicava as imagens no ECR gravando as Variables, abrindo o PR `dev` → `main` e fazendo o merge com o CI verde.
+Feito:
+- Conferido antes:
+  - a `main` não tem proteção nem rulesets;
+  - Actions habilitado;
+  - token padrão só de leitura (o job do robô declara `contents: write`);
+  - `allow_auto_merge=false`, `allow_merge_commit=true` e `delete_branch_on_merge=false`.
+- `bash scripts/github/set-repo-variables.sh` gravou `AWS_REGION`, `ECR_REGISTRY`, `AWS_ROLE_ARN`, `AWS_SELF_HEALING_ROLE_ARN` e `EKS_CLUSTER_NAME` às 18:12 UTC, conferido com `gh variable list`.
+- [PR #2](https://github.com/fiap-devops-arqcloud-2026/tech-challenge-05/pull/2) aberto da `dev` para a `main`. Ele ficou vinculado à sessão, com Auto-fix ligado pelo app, que avisa em falha de CI, conflito ou comentário.
+- CI do PR às ~15:12: 12 checks verdes e 22 em andamento. O PR dispara os 7 workflows, porque o filtro de paths do `pull_request` olha o diff inteiro do PR.
+Registro commitado só localmente: um push na `dev` agora reiniciaria todo o CI do PR.
+Estado p/ próximo agente:
+1. Com todos os checks do PR #2 verdes, rodar `gh pr merge 2 --merge` (nunca `--delete-branch`). O merge já foi autorizado pelo usuário.
+2. Na `main`: conferir os 3 workflows dos serviços (job de publicação no ECR e commit do robô em `gitops/overlays/prod/kustomization.yaml`) e listar as imagens no ECR.
+3. Sincronizar a `dev` com a `main`: rebase deste commit local sobre `origin/main` e push da `dev`.
+
 ## 2026-11-24 14:15 — Claude — Base aplicada na AWS (sem NAT)
 
 Pedido do usuário: "Sim, aplicar a base".
