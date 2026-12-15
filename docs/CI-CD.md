@@ -10,7 +10,7 @@ imutável igual ao SHA do commit; em seguida, um commit do robô grava essa tag
 no overlay do GitOps. Nenhum workflow faz deploy com `kubectl`: quem implanta
 é o ArgoCD, lendo o Git. Voltar uma versão é reverter o commit do robô.
 
-Última atualização: 2026-11-23. Fonte: os arquivos de `.github/workflows/` e
+Última atualização: 2026-12-15. Fonte: os arquivos de `.github/workflows/` e
 os scripts que eles chamam.
 
 ## Workflows
@@ -457,7 +457,7 @@ WITH_OTEL=1 bash scripts/test-compose.sh
 
 ```bash
 # Go: módulos conferidos com o go.sum, vet e testes com detector de corrida e cobertura (o -race precisa do cgo da imagem golang)
-docker run --rm -v "$PWD/services/donation-service:/src:ro" -w /src golang:1.27 sh -c "go mod download && go mod verify && go vet ./... && go test -race -cover -count=1 ./..."
+docker run --rm -v "$PWD/services/donation-service:/src:ro" -w /src golang:1.27.5 sh -c "go mod download && go mod verify && go vet ./... && go test -race -cover -count=1 ./..."
 ```
 
 ```bash
@@ -467,7 +467,7 @@ docker run --rm -e GOTOOLCHAIN=local -v "$PWD/services/donation-service:/src:ro"
 
 ```bash
 # Go: SAST (gosec, severidade média ou alta) e SCA (govulncheck) nas versões do CI
-docker run --rm -v "$PWD/services/donation-service:/src:ro" -w /src golang:1.27 sh -c "go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0 && go install golang.org/x/vuln/cmd/govulncheck@v1.10.0 && gosec -severity medium -quiet ./... && govulncheck ./..."
+docker run --rm -v "$PWD/services/donation-service:/src:ro" -w /src golang:1.27.5 sh -c "go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0 && go install golang.org/x/vuln/cmd/govulncheck@v1.10.0 && gosec -severity medium -quiet ./... && govulncheck ./..."
 ```
 
 ```bash
@@ -576,7 +576,7 @@ recente nessa data):
 | Kustomize | 5.8.3 (o do ArgoCD 3.6.2), imagem por digest | Reutilizáveis (job `gitops`) e `scripts/gitops/validate.sh` |
 | kubeconform | 0.8.0, imagem por digest, com os schemas do Kubernetes 1.34.12 | `scripts/gitops/validate.sh` |
 | kube-linter | 0.8.3, imagem por digest | `scripts/gitops/validate.sh` |
-| Go | linha do `ARG GO_VERSION` do Dockerfile (hoje 1.27), na correção mais recente | `_ci-go.yml` |
+| Go | `ARG GO_VERSION=1.27.5` do Dockerfile (correção de GO-2026-7051, 2026-12-15) | `_ci-go.yml` |
 | golangci-lint | v2.15.0, imagem por digest | `_ci-go.yml` |
 | gosec | v2.30.0 | `_ci-go.yml` |
 | govulncheck | v1.10.0 | `_ci-go.yml` |

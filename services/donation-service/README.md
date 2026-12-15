@@ -1,5 +1,9 @@
 # donation-service
 
+TL;DR: serviço crítico de doações, com PostgreSQL, evento assíncrono na SQS e testes locais. O build usa Go 1.27.5 e `golang.org/x/net` v0.64.0 desde 2026-12-15, por causa de [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051).
+
+Última atualização: 2026-12-15.
+
 Processamento de doações da SolidaryTech: o **hot path** da plataforma.
 Grava a doação no PostgreSQL (`donation_db`) com status `APPROVED`
 (simulação de gateway de pagamento) e publica um evento na fila SQS.
@@ -40,7 +44,7 @@ go test ./...
 ```
 
 ```bash
-# Imagem multi-stage: golang:1.27-alpine para compilar, alpine:3.24 para rodar, usuário 10001
+# Imagem multi-stage: golang:1.27.5-alpine para compilar, alpine:3.24 para rodar, usuário 10001
 docker build -t solidarytech/donation-service:local .
 ```
 

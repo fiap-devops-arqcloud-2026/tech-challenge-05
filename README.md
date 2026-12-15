@@ -84,7 +84,7 @@ Principais escolhas:
 | C0 | Fundação do repositório | ✅ pronta |
 | C1 | Serviços e contêineres (Dockerfiles, testes, OpenTelemetry, Compose) | ✅ pronta |
 | C2 | Infraestrutura como Código (Terraform) | ⏳ código validado offline; bootstrap e base sem NAT aplicados em 2026-11-24, segundo o registro; cluster e k8s aguardam a janela única |
-| C3 | CI/CD DevSecOps (GitHub Actions) | ✅ testes do PR verdes em 2026-12-15; publicação das imagens no ECR após o merge na `main` |
+| C3 | CI/CD DevSecOps (GitHub Actions) | ⏳ pipelines configurados; revalidação do PR após correção de dependência Go, publicação no ECR somente após o merge na `main` |
 | C4 | GitOps e deploy (ArgoCD) | ⏳ manifestos validados localmente; falta rodar no cluster |
 | C5 | Observabilidade e APM | pendente |
 | C6 | SRE: SLIs, SLOs, Error Budget e MTTR | pendente |

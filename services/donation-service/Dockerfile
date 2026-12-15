@@ -10,9 +10,11 @@
 # =================================================================
 
 # Versões em um só lugar; o CI pode sobrescrever com --build-arg.
-# O go.mod exige Go >= 1.26 (dependências do OpenTelemetry e x/crypto);
-# 1.27 é a versão estável mais recente com suporte (conferida em 2026-11-20).
-ARG GO_VERSION=1.27
+# O go.mod exige Go >= 1.26 (dependências do OpenTelemetry e x/crypto).
+# Go 1.27.5 corrige GO-2026-7051 na biblioteca padrão (2026-12-15;
+# fonte: https://pkg.go.dev/vuln/GO-2026-7051);
+# fixar o patch mantém o build e os testes do CI no toolchain corrigido.
+ARG GO_VERSION=1.27.5
 ARG ALPINE_VERSION=3.24
 
 # -----------------------------------------------------------------

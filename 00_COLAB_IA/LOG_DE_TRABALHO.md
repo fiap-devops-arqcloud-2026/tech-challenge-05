@@ -6,6 +6,22 @@ TL;DR: C0, C1 e C3 concluídas; C2 validada e revisada; C4 com os manifestos val
 
 Formato: entrada nova no topo, sem apagar as anteriores. Cada entrada termina com "Estado p/ próximo agente". Horários em America/Sao_Paulo (UTC-03:00).
 
+## 2026-12-15 19:53 (-03:00) — Codex — Correção F-004 verificada offline
+
+Feito: `go mod verify`, `go vet` e `go test -race -cover -count=1` passaram em contêiner Go 1.27.5 (59,5% de cobertura); `govulncheck` v1.10.0 retornou 0 vulnerabilidades chamadas, mantendo 2 avisos em módulos requeridos cujas funções não são chamadas. O Compose reconstruiu as imagens com o Dockerfile atualizado e concluiu o fluxo ONG → doação → SQS e voluntários, incluindo `traceparent` e spans dos três serviços, sem `/health` nos traces. Varredura de segredos e `git diff --check` passaram.
+Decisões/Por quê: a correção F-004 está pronta para CI: só a versão do módulo afetado e o patch do Go mudaram; nenhum handler ou contrato de negócio foi alterado. A aprovação do PR continua condicionada ao novo CI verde.
+Arquivos: `services/donation-service/{Dockerfile,go.mod,go.sum,README.md}`, `docs/CI-CD.md`, `README.md`, `00_COLAB_IA/{DECISOES.md,PENDENCIAS_E_PROXIMOS_PASSOS.md,LOG_DE_TRABALHO.md}`.
+Descobertas: o caminho de publicação na SQS continua funcional no ensaio local; o scan oficial do Go registra 0 vulnerabilidades alcançáveis após a atualização (fonte: saída do `govulncheck`, 2026-12-15).
+Estado p/ o próximo agente: revisar e commitar o diff de F-004, enviar à `dev`, aguardar os 7 workflows do PR #2 no novo head e só mesclar quando todos estiverem verdes. Não executar apply/destroy AWS.
+
+## 2026-12-15 19:51 (-03:00) — Codex — CI revelou vulnerabilidade corrigível no Go
+
+Feito: commits de correção do teste Terraform e retificação documental enviados à `origin/dev` (`332bd4b`). O novo CI passou em Terraform, GitOps, Compose e serviços Python. O workflow de repositório falhou ao obter a imagem fixa do actionlint no Docker Hub (desafio de acesso), mas passou ao repetir somente o job via `gh`. O job SCA do donation falhou por GO-2026-7051; atualizado `golang.org/x/net` de v0.62.0 para v0.64.0 e o toolchain do Dockerfile de Go 1.27 para 1.27.5. `go mod tidy` manteve apenas a troca de `x/net`; `go test` e `go vet` locais passaram; `govulncheck` em contêiner Go 1.27.5 retornou 0 vulnerabilidades chamadas.
+Decisões/Por quê: não mesclar com SCA vermelho. F-004 tem correção oficial em x/net v0.64.0 e biblioteca padrão Go 1.27.5, conforme https://pkg.go.dev/vuln/GO-2026-7051 (consultado em 2026-12-15). A atualização é mínima e não muda a regra de negócio.
+Arquivos: `services/donation-service/{Dockerfile,go.mod,go.sum,README.md}`, `docs/CI-CD.md`, `README.md`, `00_COLAB_IA/{DECISOES.md,PENDENCIAS_E_PROXIMOS_PASSOS.md,LOG_DE_TRABALHO.md}`.
+Descobertas: F-004: a vulnerabilidade estava em um caminho de chamada do cliente SQS; não era apenas dependência não utilizada. O erro do actionlint foi do registro externo, não de lint, pois o mesmo digest passou localmente e no rerun do CI.
+Estado p/ o próximo agente: executar build e fluxo Compose com o Go 1.27.5 e x/net v0.64.0, rodar security-check e revisar diff, commitar e enviar o ajuste. Aguardar todos os checks do novo head verdes antes de decidir merge; não criar recursos AWS de maior custo.
+
 ## 2026-12-15 19:40 (-03:00) — Codex — Revisão offline, rebase e retificação da janela AWS
 
 Feito: revisado o PR #2 contra o enunciado da FIAP (p. 2–7), o mapa de requisitos e os guias da Fase 4 (somente leitura). Conferidos 34 checks verdes e 6 ignorados, Variables presentes por nome e ausência de comandos de apply/deploy de cluster nos workflows. Testes offline: `security-check` limpo, actionlint e shellcheck limpos, `terraform fmt` limpo, 88/88 cenários Terraform em 10 pastas, Go test/vet verdes, Python 17/17 e 8/8, GitOps com 11 objetos válidos e Compose com tracing concluído (fluxo e spans dos três serviços). Corrigido o teste da base e rebaseada a `dev` local sobre `origin/dev`, preservando o commit do Claude e o documento de escopo remoto.

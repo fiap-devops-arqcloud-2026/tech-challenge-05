@@ -47,6 +47,7 @@ Decisão (aplicação da D-009; versões conferidas no PyPI, no proxy de módulo
 - Usuário não root com UID/GID 10001 nas três imagens.
 Alternativas: travar as versões antigas (Werkzeug < 3, como na Fase 4), mantendo vulnerabilidades conhecidas; migrar o `aws-sdk-go` para a v2 (mais código mudado sem exigência do scan).
 Status: vigente. O resultado do Trivy nas imagens fica no LOG da C1.
+Retificação de 2026-12-15 (F-004): o `govulncheck` do PR #2 encontrou GO-2026-7051 no caminho SQS → `golang.org/x/net/idna`. O [aviso oficial](https://pkg.go.dev/vuln/GO-2026-7051) fixa a correção em `x/net` v0.64.0 e Go 1.27.5 para a biblioteca padrão. Foram atualizados somente `go.mod`, `go.sum` e `services/donation-service/Dockerfile`; testes e scan estão no LOG. A decisão de 2026-11-20 sobre `golang:1.27-alpine` fica como histórico.
 
 ## D-015 — Nomes e tags (2026-11-20, agente)
 
