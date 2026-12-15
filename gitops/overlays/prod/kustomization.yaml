@@ -18,11 +18,12 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: solidarytech
 resources:
-  - ../../base
+- ../../base
 images:
-  - name: solidarytech/ngo-service
-    newTag: aguardando-primeira-publicacao
-  - name: solidarytech/donation-service
-    newTag: aguardando-primeira-publicacao
-  - name: solidarytech/volunteer-service
-    newTag: aguardando-primeira-publicacao
+- name: solidarytech/donation-service
+  newTag: aguardando-primeira-publicacao
+- name: solidarytech/ngo-service
+  newName: 405241726140.dkr.ecr.us-east-2.amazonaws.com/solidarytech/ngo-service
+  newTag: 99497eb23d3a55e80d00e067097de9928ce2b488
+- name: solidarytech/volunteer-service
+  newTag: aguardando-primeira-publicacao
