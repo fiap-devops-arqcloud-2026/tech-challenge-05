@@ -1,8 +1,8 @@
 # Colaboração entre agentes (Claude e Codex)
 
-TL;DR: Retomar pela camada em andamento em [PENDENCIAS](PENDENCIAS_E_PROXIMOS_PASSOS.md) e pelo topo do [LOG](LOG_DE_TRABALHO.md). O plano completo está no [PLANO_DE_ACAO](PLANO_DE_ACAO.md) e as escolhas em [DECISOES](DECISOES.md). Nenhum recurso AWS da Fase 5 existe; apply e destroy só com autorização específica.
+TL;DR: Retomar pela camada em andamento em [PENDENCIAS](PENDENCIAS_E_PROXIMOS_PASSOS.md) e pelo topo do [LOG](LOG_DE_TRABALHO.md). O plano completo está no [PLANO_DE_ACAO](PLANO_DE_ACAO.md) e as escolhas em [DECISOES](DECISOES.md). Bootstrap e base foram aplicados segundo o registro de 2026-11-24; conferir o estado atual por leitura. Deploy de maior custo e gravação ficam para um único dia autorizado (D-019); cada apply e destroy precisa de autorização específica.
 
-Última atualização: 2026-11-20, Claude.
+Última atualização: 2026-12-15, Codex.
 
 ## Projeto em uma frase
 

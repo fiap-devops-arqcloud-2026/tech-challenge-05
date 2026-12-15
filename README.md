@@ -1,5 +1,9 @@
 # SolidaryTech — plataforma confiável, observável e resiliente
 
+TL;DR: três microsserviços com testes, contêineres, Terraform, CI/CD e GitOps em preparação para a demonstração da Fase 5. A implantação do cluster e a gravação serão concentradas em um único dia após os ensaios offline.
+
+Última atualização: 2026-12-15.
+
 Projeto do **Hackathon da Fase 5** da POSTECH DevOps e Arquitetura Cloud. A ONG
 SolidaryTech recebeu três microsserviços e precisa operá-los com confiabilidade
 (SRE), custo sob controle (FinOps), resposta inteligente a incidentes
@@ -7,9 +11,11 @@ SolidaryTech recebeu três microsserviços e precisa operá-los com confiabilida
 
 > **Estado:** em construção, por camadas. Os três serviços já rodam em
 > contêineres, com testes e instrumentação, num ambiente local completo
-> (Docker Compose). A infraestrutura (Terraform) e os manifestos GitOps
-> estão escritos e validados sem tocar na AWS; a primeira aplicação na
-> conta vem a seguir. O andamento de cada camada aparece na tabela abaixo.
+> (Docker Compose). O Terraform e os manifestos GitOps estão escritos e
+> validados offline. Segundo o registro de 2026-11-24, o bootstrap e a base
+> sem NAT foram aplicados na AWS; cluster e aplicações ainda aguardam a
+> janela única de deploy e gravação. O estado atual da conta será conferido
+> antes dessa janela. O andamento aparece na tabela abaixo.
 
 ## Os três serviços
 
@@ -67,8 +73,9 @@ Principais escolhas:
 - **Recuperação de desastres por backup e restauração:** Velero salva o estado
   do cluster num bucket em outra região; os bancos têm backup automático com
   restauração a qualquer ponto no tempo.
-- **Ambiente efêmero:** a infraestrutura sobe para testes e gravação e é
-  destruída depois, para não consumir crédito parada.
+- **Janela única de deploy e gravação:** código, testes e roteiro ficam
+  prontos offline; NAT, EKS, RDS e aplicações só serão ligados no dia
+  autorizado e destruídos depois da coleta das evidências.
 
 ## Andamento
 
@@ -76,8 +83,8 @@ Principais escolhas:
 |---|---|---|
 | C0 | Fundação do repositório | ✅ pronta |
 | C1 | Serviços e contêineres (Dockerfiles, testes, OpenTelemetry, Compose) | ✅ pronta |
-| C2 | Infraestrutura como Código (Terraform) | ✅ código pronto e validado offline; não aplicado na AWS |
-| C3 | CI/CD DevSecOps (GitHub Actions) | ✅ pronta: 7 workflows verdes no GitHub; publicação no ECR depois da infra |
+| C2 | Infraestrutura como Código (Terraform) | ⏳ código validado offline; bootstrap e base sem NAT aplicados em 2026-11-24, segundo o registro; cluster e k8s aguardam a janela única |
+| C3 | CI/CD DevSecOps (GitHub Actions) | ✅ testes do PR verdes em 2026-12-15; publicação das imagens no ECR após o merge na `main` |
 | C4 | GitOps e deploy (ArgoCD) | ⏳ manifestos validados localmente; falta rodar no cluster |
 | C5 | Observabilidade e APM | pendente |
 | C6 | SRE: SLIs, SLOs, Error Budget e MTTR | pendente |

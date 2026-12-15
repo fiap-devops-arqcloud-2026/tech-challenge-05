@@ -8,8 +8,15 @@ destroy segue a ordem inversa. Todo apply e todo destroy passam por um plano
 salvo, revisado e autorizado. A validação offline (formatação, `validate` e
 `terraform test`) roda sem credenciais e sem custo.
 
-Última atualização: 2026-11-23. Fonte: os arquivos `.tf`, os exemplos e os
-lockfiles desta pasta.
+Última atualização: 2026-12-15. Fonte: os arquivos `.tf`, os exemplos, os
+lockfiles desta pasta e a decisão de janela AWS única registrada no projeto.
+
+**Retificação operacional de 2026-12-15:** o LOG registra bootstrap e base
+sem NAT aplicados em 2026-11-24; o estado atual será conferido por leitura
+antes de novos planos. A sequência de comandos abaixo continua válida para
+uma instalação inicial, mas NAT, cluster, RDS, k8s e aplicações só serão
+aplicados no dia único de deploy e gravação autorizado pelo responsável.
+Preparar os demais componentes e o roteiro offline antes dessa janela.
 
 ## Raízes
 

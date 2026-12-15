@@ -2,7 +2,7 @@
 
 TL;DR: Projeto SolidaryTech (Hackathon Fase 5, POSTECH DevOps e Arquitetura Cloud). Antes de qualquer ação, leia [`00_COLAB_IA/LEIA-PRIMEIRO.md`](00_COLAB_IA/LEIA-PRIMEIRO.md), depois a camada em andamento em [`00_COLAB_IA/PENDENCIAS_E_PROXIMOS_PASSOS.md`](00_COLAB_IA/PENDENCIAS_E_PROXIMOS_PASSOS.md) e o topo de [`00_COLAB_IA/LOG_DE_TRABALHO.md`](00_COLAB_IA/LOG_DE_TRABALHO.md).
 
-Última atualização: 2026-11-20, Claude.
+Última atualização: 2026-12-15, Codex.
 
 ## Contexto rápido
 
@@ -20,6 +20,7 @@ TL;DR: Projeto SolidaryTech (Hackathon Fase 5, POSTECH DevOps e Arquitetura Clou
 5. **Não inventar dados:** medições levam data e fonte; metas (SLO, RTO, RPO, orçamento) são decididas pelo usuário. Dúvida que bloqueia vira pergunta ao usuário.
 6. **Somente leitura:** o PDF do enunciado, `docs/enunciado/`, os PDFs de aula e o repositório `tech-challenge-04` (referência da Fase 4).
 7. **Documentos públicos** (README, `docs/`, código) não citam agentes nem IDs internos (D-/P-); isso fica em `00_COLAB_IA/`.
+8. **Janela AWS única:** preparar código, testes e roteiro offline; ligar NAT, EKS, RDS, k8s e observabilidade apenas no dia autorizado de deploy e gravação (D-019). A publicação das imagens no ECR pelo CI não cria o cluster.
 
 ## Ao terminar uma tarefa
 

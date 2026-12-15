@@ -1,8 +1,14 @@
 # Dossiê de contexto
 
-TL;DR: O que é preciso saber para trabalhar no projeto sem reler tudo: o desafio, os três serviços como foram recebidos, contas e ferramentas disponíveis e os números de referência da Fase 4 (com data, só como referência).
+TL;DR: O desafio, os três serviços, as contas, as referências da Fase 4 e o estado de retomada. Bootstrap e base foram aplicados segundo o LOG de 2026-11-24; cluster/k8s aguardam. Em 2026-12-15, o usuário decidiu concentrar deploy de maior custo e gravação em um único dia, após a preparação offline (D-019).
 
-Última atualização: 2026-11-20, Claude.
+Última atualização: 2026-12-15, Codex.
+
+## Estado de retomada em 2026-12-15
+
+- O LOG de 2026-11-24 registra bootstrap (bucket de estado, Budget e OIDC) e base sem NAT (VPC, ECR, SQS e DynamoDB) aplicados. A existência atual não foi revalidada na conta nesta sessão [INCERTO]. Cluster e k8s não foram aplicados naquele registro.
+- As Variables do repositório foram gravadas em 2026-11-24. O PR #2 `dev` → `main` ainda estava aberto em 2026-12-15, com checks verdes; consultar PENDENCIAS e o topo do LOG antes de agir.
+- D-019 substitui as três janelas AWS desenhadas inicialmente por um único dia para deploy e gravação. Código, testes, observabilidade, DR e roteiro devem ser preparados offline antes da data. A leitura do projeto `tech-challenge-04` continua apenas como referência, sem importar estados ou segredos.
 
 ## O desafio (enunciado, `POSTECH - DCLT - Hackathon - Fase 5.pdf`)
 

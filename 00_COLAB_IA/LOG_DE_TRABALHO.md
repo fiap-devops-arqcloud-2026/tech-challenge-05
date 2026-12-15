@@ -6,6 +6,14 @@ TL;DR: C0, C1 e C3 concluídas; C2 validada e revisada; C4 com os manifestos val
 
 Formato: entrada nova no topo, sem apagar as anteriores. Cada entrada termina com "Estado p/ próximo agente". Horários em America/Sao_Paulo (UTC-03:00).
 
+## 2026-12-15 19:40 (-03:00) — Codex — Revisão offline, rebase e retificação da janela AWS
+
+Feito: revisado o PR #2 contra o enunciado da FIAP (p. 2–7), o mapa de requisitos e os guias da Fase 4 (somente leitura). Conferidos 34 checks verdes e 6 ignorados, Variables presentes por nome e ausência de comandos de apply/deploy de cluster nos workflows. Testes offline: `security-check` limpo, actionlint e shellcheck limpos, `terraform fmt` limpo, 88/88 cenários Terraform em 10 pastas, Go test/vet verdes, Python 17/17 e 8/8, GitOps com 11 objetos válidos e Compose com tracing concluído (fluxo e spans dos três serviços). Corrigido o teste da base e rebaseada a `dev` local sobre `origin/dev`, preservando o commit do Claude e o documento de escopo remoto.
+Decisões/Por quê: D-019 registra a decisão do usuário de preparar tudo offline e reservar NAT/EKS/RDS/k8s e gravação para um único dia autorizado, preservando créditos. O documento de escopo de 2026-11-28 fica íntegro como proposta inicial, com retificação datada sobre a janela única e as metas ainda não aprovadas. O PR só será mesclado depois do CI da nova revisão.
+Arquivos: `terraform/base/tests/base.tftest.hcl` (commit local `0a6c1ae` após rebase); `README.md`, `AGENTS.md`, `.claude/CLAUDE.md`, `terraform/README.md`, `docs/requisitos/Escopo-Fase-5-SolidaryTech.md` e documentos de `00_COLAB_IA/` alterados para o handoff e a decisão D-019.
+Descobertas: F-003 — `terraform test` carregava o `terraform.tfvars` local, com NAT desligado, e falhava no cenário do default ligado. Fixar `enable_nat_gateway = true` dentro do teste tornou os 9 cenários da base reproduzíveis sem alterar a configuração da AWS. O enunciado prevê dois meses para o projeto, mas não obriga infraestrutura ligada em várias janelas; uma amostra de um dia não prova SLO de 30 dias.
+Estado p/ o próximo agente: revisar o diff documental, rodar a varredura de segredos, fazer commit curado e push na `dev`, aguardar os checks do novo head, então mesclar o PR #2 se todos estiverem verdes. Verificar as publicações no ECR e o overlay; sincronizar `dev` com `main` e fechar o handoff. Não executar apply/destroy AWS nesta sessão.
+
 ## 2026-12-15 19:25 (-03:00) — Codex — Revisão do PR #2 iniciada
 
 Feito: iniciado o pedido do usuário de revisar o PR #2, sincronizar as branches sem perda, rodar testes offline e atualizar o projeto, sem aplicar recursos AWS. PR #2 conferido: aberto, mesclável, 34 checks concluídos com sucesso e 6 ignorados no commit `01dbe35`. Lido o documento de escopo adicionado à `origin/dev`; iniciada a conferência contra o enunciado da FIAP e a referência somente leitura da Fase 4.

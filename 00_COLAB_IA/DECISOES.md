@@ -1,10 +1,17 @@
 # Decisões
 
-TL;DR: D-001 a D-015 registradas em 2026-11-20, antes de qualquer código de infraestrutura. Escopo só obrigatório, conta e região da Fase 4 com ambiente efêmero, New Relic e Slack reaproveitados, PagerDuty em conta nova, DR pela Opção A (Velero), Budget de US$ 50/mês, README do coordenador em `docs/enunciado/`, fluxo dev → PR → main. D-016 (C1): versões de linguagem, imagens base e dependências dos serviços. D-017 (C2): desenho do Terraform e ajustes depois da implementação. D-018: atualizar o projeto antes de os créditos acabarem.
+TL;DR: D-001 a D-015 definem escopo e base; D-016 trata dos serviços; D-017, do Terraform; D-018, do handoff; D-019 concentra o deploy de maior custo e a gravação em um único dia autorizado, após preparação offline.
 
-Última atualização: 2026-11-24, Claude.
+Última atualização: 2026-12-15, Codex.
 
 Formato: contexto, decisão, alternativas, status. Quem decidiu aparece no título: "usuário" quando a resposta veio dele (citada entre aspas), "agente" quando é escolha técnica reversível, tomada com base no pedido e registrada para veto. Herança: IDs da Fase 4 levam o prefixo F4- (F4-D-018); os da Fase 3, F3-.
+
+## D-019 — Janela única de deploy e gravação na AWS (2026-12-15, usuário)
+
+Contexto: bootstrap e base sem NAT foram aplicados em 2026-11-24, segundo o LOG, mas a existência atual ainda precisa de leitura na conta. O enunciado da FIAP (p. 2–7) exige demonstrar a plataforma funcionando; o código de C5 a C9 e as evidências ainda estão pendentes. Recursos como NAT, EKS, nós e RDS consomem créditos enquanto ligados.
+Decisão: pedido do usuário em 2026-12-15: "Apenas não faça o deploy na aws de recursos que irão sugar nossos creditos pois temos que preservar creditos para fazer tudo em um dia, iremos fazer o deploy e gravar em apenas um dia." Preparar código, configurações, testes, roteiro e materiais offline antes dessa data. Não aplicar NAT, cluster, RDS, k8s, observabilidade nem outros recursos de consumo relevante até a janela combinada. No dia, conferir o estado atual por leitura, gerar e revisar planos salvos, obter autorização específica para cada apply, validar o monitoramento junto com os serviços, gravar as evidências e executar o destroy autorizado na ordem inversa. O merge do PR e a publicação das imagens no ECR por CI fazem parte da preparação autorizada; não criam o EKS.
+Alternativas: várias janelas de deploy e ensaio, previstas na versão inicial do plano, foram substituídas pela janela única para preservar créditos. A duração de uma janela não comprova cumprimento de SLO em 30 dias: metas e medições serão relatadas separadamente.
+Status: vigente; data da janela e metas SRE/DR ainda não definidas.
 
 ## D-018 — Atualizar o projeto antes de os créditos acabarem (2026-11-24, usuário)
 

@@ -1,8 +1,8 @@
 # Plano de ação — SolidaryTech (Hackathon Fase 5)
 
-TL;DR: Onze camadas, da fundação (C0) aos entregáveis (C10), cobrindo só os 47 obrigatórios do [mapa de requisitos](../docs/requisitos/README.md) (D-001). Cada camada tem objetivo, entregas, critério de pronto e dependências. Primeiro tudo roda e é validado localmente; a AWS só liga em janelas curtas e autorizadas (D-003). Estado: C0 e C1 concluídas em 2026-11-20; próxima, C2 (Terraform).
+TL;DR: Onze camadas (C0 a C10), só com os 47 obrigatórios do [mapa de requisitos](../docs/requisitos/README.md). C0, C1 e C3 registradas como concluídas; C2 tem bootstrap e base aplicados em 2026-11-24, cluster/k8s pendentes; C4 validada offline; C5–C10 pendentes. O deploy de maior custo e a gravação ocorrerão em um único dia autorizado (D-019), depois da preparação offline.
 
-Última atualização: 2026-11-20, Claude.
+Última atualização: 2026-12-15, Codex.
 
 ## Princípios
 
@@ -30,6 +30,16 @@ TL;DR: Onze camadas, da fundação (C0) aos entregáveis (C10), cobrindo só os 
 | C10 | Entregáveis: evidências, relatório e vídeo | 01, 18, 28, 32–45, 47 | todas | pendente |
 
 ### Ordem de execução e janelas na AWS
+
+**Retificação de 2026-12-15 (D-019):** o quadro de três janelas abaixo é o plano histórico, anterior à decisão de concentrar deploy e gravação em um único dia. A sequência vigente é:
+
+1. Antes do dia AWS: concluir código e configuração offline das camadas obrigatórias ainda pendentes, validar os gates, preparar roteiro de demonstração, critérios de verificação, planos de contingência e dados fictícios. Publicar as imagens pelo CI após o merge do PR, sem criar o EKS.
+2. No dia autorizado: conferir por leitura o estado e os créditos da conta, gerar e revisar planos salvos, obter autorização específica para cada apply, ligar NAT/cluster/k8s e observabilidade, validar os três serviços, coletar métricas e evidências de SRE, FinOps, ITSM/AIOps e DR, gravar a demonstração e executar o destroy autorizado em ordem inversa.
+3. Depois: consolidar o relatório e o vídeo. Declarar separadamente metas, duração real da amostra e resultados medidos; um dia de observação não comprova um SLO de 30 dias.
+
+O enunciado da FIAP (p. 2–7) exige demonstração operando, sem `kubectl apply` manual, recursos clicados ou serviços sem monitoramento. Uma janela única requer que a implementação e os ensaios offline estejam prontos antes de consumir horas do EKS.
+
+**Quadro histórico de 2026-11-20 (substituído pela retificação acima):**
 
 ```text
 Local (sem custo)          Janela 1 (AWS)              Janela 2 (AWS)         Janela 3 (AWS)

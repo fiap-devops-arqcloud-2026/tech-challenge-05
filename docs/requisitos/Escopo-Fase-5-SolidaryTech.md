@@ -1,6 +1,10 @@
 # SolidaryTech | Escopo inicial do Hackathon Fase 5
 **Versão 0.1 · 28/11/2026 · Pós Tech DevOps e Arquitetura Cloud**
 
+TL;DR: este arquivo registra a proposta inicial de 2026-11-28. A retificação de 2026-12-15, no fim do documento, define a preparação offline e uma única janela AWS de deploy e gravação. Os números de SLO, SLA, RTO e RPO abaixo continuam propostas, ainda sujeitos a medição e aprovação.
+
+Última atualização: 2026-12-15.
+
 ## Objetivo e fronteira da entrega
 
 Em dois meses corridos, colocar os três microsserviços fornecidos em Kubernetes e demonstrar à diretoria da ONG quanto custa operar a plataforma, como a equipe identifica degradações e como recupera as doações após uma falha. O projeto é novo. A experiência do ToggleMaster com AWS e EKS serve de referência para a infraestrutura. O produto avaliado é a SolidaryTech.
@@ -33,7 +37,7 @@ O serviço de doações simula a aprovação do pagamento. Ele grava em PostgreS
 | Continuidade das doações | Metas de partida de RTO até 2 h para retomar a criação de doações e RPO até 1 h para os registros. Validar frequência, disponibilidade regional das cópias e tempo de restauração. Registrar qualquer diferença encontrada. |
 | Recuperação de incidentes | Repetir a mesma degradação em ensaios comparáveis, antes e depois do alerta e da automação de resposta. Registrar a duração de cada recuperação e calcular o MTTR com o número de ocorrências. |
 
-## Sequência proposta para os dois meses
+## Sequência proposta em 2026-11-28 para os dois meses (histórico)
 
 | Período | Marco verificável |
 |---|---|
@@ -61,5 +65,15 @@ O serviço de doações simula a aprovação do pagamento. Ele grava em PostgreS
 - **Vídeo de até 20 minutos**. Planejar um pitch de 15 a 20 minutos com a demo integrada. Apresentar arquitetura, custo e PCN enquanto se mostram pipeline, Argo CD, Terraform/tags, traces, alertas, painel SRE e recuperação.
 - **Relatório final em PDF** com nomes, RMs, usernames e links de repositório e vídeo. Reservar uma seção para cada frente, com imagens legíveis dos testes, indicadores, forecast, tags, ciclo de incidentes e PCN.
 - **Decisões em aberto**. Confirmar calendário oficial, equipe, orçamento, regiões e acesso ao APM. O README lista ElastiCache entre os componentes de infraestrutura. Verificar o uso pretendido e o impacto no forecast antes de dimensioná-lo.
+
+## Retificação operacional — 2026-12-15
+
+O enunciado da FIAP (p. 2) define dois meses corridos para o Hackathon, mas não obriga que a infraestrutura fique ligada durante esse período. Por decisão do responsável pela conta em 2026-12-15, o deploy de recursos de consumo relevante e a gravação ocorrerão **em um único dia autorizado**. O quadro semanal acima permanece como registro da proposta inicial; suas semanas 3 a 7 não são janelas de AWS vigentes.
+
+1. **Antes do dia AWS:** concluir e validar offline os componentes obrigatórios, incluindo observabilidade, SRE, FinOps, incidentes e DR; preparar dados fictícios, roteiro, critérios de verificação e plano de retorno. As imagens podem ser publicadas no ECR pelo CI, sem criar o cluster.
+2. **No dia autorizado:** conferir o estado real da conta e os créditos por leitura; gerar e revisar planos Terraform salvos; obter autorização para cada apply; ligar NAT, EKS/RDS e aplicações com monitoramento; executar e gravar os fluxos, medições, alertas, rightsizing e recuperação; destruir os recursos de maior custo com planos revisados e autorização.
+3. **Depois do dia:** consolidar vídeo e relatório, mostrando horários, fonte e duração de cada medição. Uma amostra de um dia não prova o cumprimento de um SLO em janela de 30 dias; separar claramente objetivo proposto e resultado observado. As metas numéricas desta versão ainda precisam de aprovação formal antes de serem tratadas como compromisso com as ONGs.
+
+O código recebido não usa cache dedicado. ElastiCache fica fora da infraestrutura planejada até que uma necessidade real ou exigência da FIAP seja confirmada; incluí-lo sem uso consumiria créditos.
 
 **Referências** · Enunciado FIAP “POSTECH - DCLT - Hackathon - Fase 5”, pp. 2–7. [Repositório oficial](https://github.com/dougls/hackathon-DCLT) · [Implementação do fluxo de doações](https://github.com/dougls/hackathon-DCLT/blob/main/donation-service/main.go).
