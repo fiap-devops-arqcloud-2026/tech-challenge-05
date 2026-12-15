@@ -1,8 +1,15 @@
 # Pendências e próximos passos
 
-TL;DR: C0, C1 e C3 concluídas (CI verde no GitHub); C4 com os manifestos validados; C2 validada e revisada. Na AWS, desde 2026-11-24: bootstrap (bucket de estado, Budget, OIDC) e base (VPC sem NAT, endpoints, 3 ECR, fila com DLQ, tabela com PITR, roles do CI). Próximo: gravar as Variables do GitHub e abrir o PR para a main, cada um com autorização do usuário.
+TL;DR: C0, C1 e C3 concluídas; C2 validada e revisada, com bootstrap e base aplicados segundo o registro de 2026-11-24; C4 validada localmente. As Variables do GitHub já foram gravadas. O PR #2 continua aberto em 2026-12-15, com 34 checks verdes e 6 ignorados. A `dev` local e a remota têm um commit exclusivo cada; preservar ambos na sincronização.
 
-Última atualização: 2026-11-24, Claude.
+Última atualização: 2026-12-15, Codex.
+
+## Retomada conferida em 2026-12-15
+
+- [ ] PR #2 `dev` → `main` ainda aberto em 2026-12-15 18:27 -03:00. Fonte: GitHub PR #2; 7 workflows concluídos com sucesso e 40 checks concluídos (34 success, 6 skipped) no commit remoto `01dbe35`.
+- [ ] A `dev` local está em `01f94bf` (registro do Claude sobre Variables e PR) e `origin/dev` em `01dbe35` (documento `docs/requisitos/Escopo-Fase-5-SolidaryTech.md` acrescentado em 2026-11-28). Fonte: `git fetch origin`, `git status --short --branch`, `git log --all` e `git show origin/dev`, executados em 2026-12-15. Há um commit exclusivo de cada lado. Preservar ambos na sincronização; não fazer push que descarte a mudança remota.
+- [ ] A autorização para o merge consta no LOG de 2026-11-24, mas o PR recebeu o documento de escopo depois disso. Conferir o diff e as propostas do documento antes do merge. SLO, SLA, RTO e RPO no novo documento são propostas, ainda sem aprovação registrada em P-006/P-007. Depois do merge, verificar publicação das três imagens no ECR e atualização do overlay; sincronizar a `dev` local sem perder o commit do Claude.
+- [ ] A existência atual dos recursos AWS não foi revalidada nesta leitura. O LOG de 2026-11-24 registra bootstrap e base aplicados; cluster e k8s não aplicados naquele momento. Confirmar por leitura antes de planejar nova janela.
 
 ## Fase AWS — ordem combinada (cada apply só com autorização do usuário, P-004)
 

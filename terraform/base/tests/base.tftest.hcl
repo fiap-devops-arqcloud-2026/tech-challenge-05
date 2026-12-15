@@ -57,9 +57,12 @@ mock_provider "aws" {
   }
 }
 
-# A única variável sem default; conta fictícia.
+# A conta é fictícia. O teste fixa o NAT ligado para ser reproduzível mesmo
+# quando o terraform.tfvars local (ignorado pelo Git) o deixa desligado entre
+# as janelas de uso da AWS. O run específico abaixo testa o NAT desligado.
 variables {
   expected_aws_account_id = "000000000000"
+  enable_nat_gateway      = true
 }
 
 # -----------------------------------------------------------------

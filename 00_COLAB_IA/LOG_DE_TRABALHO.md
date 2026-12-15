@@ -1,10 +1,26 @@
 # Log de trabalho
 
-TL;DR: C0, C1 e C3 concluídas (CI verde no GitHub); C2 validada e revisada; C4 com os manifestos validados. Na AWS (2026-11-24): bootstrap e base aplicados (bucket de estado, Budget, OIDC, VPC sem NAT, ECR, fila, tabela e roles do CI). Próximo: Variables do GitHub e PR para a main, ambos com autorização.
+TL;DR: C0, C1 e C3 concluídas; C2 validada e revisada; C4 com os manifestos validados. Bootstrap e base aplicados segundo o registro de 2026-11-24. Variables gravadas e PR #2 aberto; CI verde em 2026-12-15. A `dev` local e a remota divergiram por um commit de cada lado.
 
-Última atualização: 2026-11-24, Claude.
+Última atualização: 2026-12-15, Codex.
 
 Formato: entrada nova no topo, sem apagar as anteriores. Cada entrada termina com "Estado p/ próximo agente". Horários em America/Sao_Paulo (UTC-03:00).
+
+## 2026-12-15 19:25 (-03:00) — Codex — Revisão do PR #2 iniciada
+
+Feito: iniciado o pedido do usuário de revisar o PR #2, sincronizar as branches sem perda, rodar testes offline e atualizar o projeto, sem aplicar recursos AWS. PR #2 conferido: aberto, mesclável, 34 checks concluídos com sucesso e 6 ignorados no commit `01dbe35`. Lido o documento de escopo adicionado à `origin/dev`; iniciada a conferência contra o enunciado da FIAP e a referência somente leitura da Fase 4.
+Decisões/Por quê: nenhum merge antes de concluir revisão e testes. O usuário autorizou o merge se cabível; autorizou publicar imagens por CI, mas reservou o deploy de recursos de consumo elevado para uma única janela de gravação.
+Arquivos: esta entrada acrescentada a `00_COLAB_IA/LOG_DE_TRABALHO.md`.
+Descobertas: `dev` local e `origin/dev` divergem por um commit exclusivo de cada lado; as alterações locais anteriores de LOG e PENDENCIAS estão preservadas. O novo documento propõe SLO/SLA/RTO/RPO e uma sequência de oito semanas; verificar a compatibilidade com a janela AWS única antes de aprovar o PR.
+Estado p/ o próximo agente: se a sessão for interrompida, continuar pela revisão do documento de escopo e dos workflows, executar testes offline, corrigir divergências documentais, preservar o commit local e a atualização remota, só então decidir o merge.
+
+## 2026-12-15 18:27 (-03:00) — Codex — Leitura do projeto e conferência da retomada
+
+Feito: lidos o protocolo, as pendências, o topo deste LOG, o plano, o dossiê, o README e as decisões relevantes. Conferidos o Git local e o PR #2 no GitHub. O PR permanece aberto; seus 7 workflows terminaram com sucesso e seus 40 checks são 34 success e 6 skipped. `git fetch origin` atualizou apenas a referência remota local. Nenhum merge, push, apply ou destroy foi executado.
+Decisões/Por quê: mantida a sequência de publicação e sincronização da D-006. Como a pergunta do usuário foi uma análise para retomada, a publicação e a infraestrutura não foram alteradas. O documento de escopo novo contém metas propostas; P-006 e P-007 continuam sem aprovação registrada.
+Arquivos: `00_COLAB_IA/LOG_DE_TRABALHO.md` e `00_COLAB_IA/PENDENCIAS_E_PROXIMOS_PASSOS.md` atualizados para o handoff.
+Descobertas: `dev` local = `01f94bf`; `origin/dev` = `01dbe35`, com um commit exclusivo de cada lado. A mudança remota adiciona `docs/requisitos/Escopo-Fase-5-SolidaryTech.md` (2026-11-28); a local registra Variables e PR. O estado AWS atual não foi consultado nesta sessão [INCERTO]. Fontes: `git status`, `git log`, `git show` e GitHub PR #2 em 2026-12-15.
+Estado p/ o próximo agente: começar pela seção "Retomada conferida em 2026-12-15" de PENDENCIAS. Revisar o documento de escopo e o diff do PR, preservar os dois commits divergentes, seguir a sequência autorizada de merge/CI/ECR e só depois planejar cluster/k8s com leitura atual da AWS e autorização específica (P-004). As duas atualizações de handoff desta sessão ficaram sem commit para não reiniciar os checks do PR.
 
 ## 2026-11-24 15:14 — Claude — Variables gravadas e PR #2 aberto (CI em andamento)
 
