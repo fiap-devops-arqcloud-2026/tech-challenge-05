@@ -1,6 +1,6 @@
 # Plano de ação — SolidaryTech (Hackathon Fase 5)
 
-TL;DR: Onze camadas (C0 a C10), só com os 47 obrigatórios do [mapa de requisitos](../docs/requisitos/README.md). C0, C1 e C3 registradas como concluídas; C2 tem bootstrap e base aplicados em 2026-11-24, cluster/k8s pendentes; C4 validada offline; C5–C10 pendentes. O deploy de maior custo e a gravação ocorrerão em um único dia autorizado (D-019), depois da preparação offline.
+TL;DR: Onze camadas (C0 a C10), só com os 47 obrigatórios do [mapa de requisitos](../docs/requisitos/README.md). C0 e C1 concluídas; C3 com CI verde e três imagens no ECR após o PR #2 (2026-12-15), faltando prova negativa dos gates; C2 tem bootstrap e base aplicados em 2026-11-24, cluster/k8s pendentes; C4 validada offline e com tags no overlay; C5–C10 pendentes. O deploy de maior custo e a gravação ocorrerão em um único dia autorizado (D-019), depois da preparação offline.
 
 Última atualização: 2026-12-15, Codex.
 
@@ -20,8 +20,8 @@ TL;DR: Onze camadas (C0 a C10), só com os 47 obrigatórios do [mapa de requisit
 | C0 | Fundação do repositório e colaboração | 01, 28, 46, 47 | — | ✅ concluída (2026-11-20) |
 | C1 | Serviços e contêineres | 04, 05, 08, 13 | C0 | ✅ concluída (2026-11-20) |
 | C2 | Infraestrutura como Código (Terraform) | 03, 06, 07, 19, 29 | C0 | ⏳ código validado (88 testes, CI verde); bootstrap e base aplicados (2026-11-24); cluster e k8s aguardam a janela combinada |
-| C3 | CI/CD DevSecOps (GitHub Actions) | 02, 08, 09, 10, 31 | C1, C2 | ✅ concluída (2026-11-23): 7 workflows verdes na primeira execução no GitHub (31 jobs); publicação no ECR depende da infra |
-| C4 | GitOps e deploy (ArgoCD) | 02, 06, 11, 30 | C2, C3 | ⏳ manifestos validados localmente (2026-11-22); falta o CI e a AWS |
+| C3 | CI/CD DevSecOps (GitHub Actions) | 02, 08, 09, 10, 31 | C1, C2 | ⏳ 7 workflows verdes após PR #2 e três imagens no ECR (2026-12-15); falta prova negativa dos gates |
+| C4 | GitOps e deploy (ArgoCD) | 02, 06, 11, 30 | C2, C3 | ⏳ manifestos validados offline e overlay atualizado pelo CI (2026-12-15); falta operar no cluster |
 | C5 | Observabilidade e APM | 04, 12, 13 | C1, C4 | pendente |
 | C6 | SRE: SLIs, SLOs, Error Budget e MTTR | 15, 16, 17, 18 | C4, C5 | pendente |
 | C7 | FinOps | 19, 20, 21, 22 | C2, C4, C5 | pendente |
@@ -190,7 +190,7 @@ Evidência esperada segundo o mapa: ● exigido, ◐ parcial ou recomendado. A c
 | [REQ-OBR-07](../docs/requisitos/README.md#req-obr-07) | Terraform provisiona todo o ambiente | p. 3 | C2 | ● | ● |  | parcial: rede, SQS e DynamoDB criados pelo Terraform (2026-11-24); cluster EKS e RDS PostgreSQL aguardam a janela |
 | [REQ-OBR-08](../docs/requisitos/README.md#req-obr-08) | CI/CD automatizado com testes | p. 3 | C1, C3 | ● | ● |  | ✅ execução no CI (2026-11-23): testes dos 3 serviços verdes no GitHub Actions |
 | [REQ-OBR-09](../docs/requisitos/README.md#req-obr-09) | Scans SAST/SCA no pipeline | p. 3 | C3 | ● | ● |  | ✅ execução no CI (2026-11-23): gosec, bandit, govulncheck, pip-audit e Trivy verdes no GitHub Actions |
-| [REQ-OBR-10](../docs/requisitos/README.md#req-obr-10) | Build da imagem no pipeline | p. 3 | C2, C3 | ● | ● |  | parcial: build e Trivy da imagem verdes no CI (2026-11-23); push no ECR depende da infra aplicada |
+| [REQ-OBR-10](../docs/requisitos/README.md#req-obr-10) | Build da imagem no pipeline | p. 3 | C2, C3 | ● | ● |  | ✅ build, scan e publicação das três imagens no ECR via CI, conferidas em 2026-12-15 |
 | [REQ-OBR-11](../docs/requisitos/README.md#req-obr-11) | GitOps com ArgoCD ou FluxCD | p. 3 | C4 | ● | ● |  | parcial: ArgoCD e Application no Terraform (C2), manifestos (C4); falta rodar na AWS |
 | [REQ-OBR-12](../docs/requisitos/README.md#req-obr-12) | Stack de observabilidade rodando | p. 4 | C5 | ● | ● |  | pendente |
 | [REQ-OBR-13](../docs/requisitos/README.md#req-obr-13) | APM com Distributed Tracing | p. 4 | C1, C5 | ● | ● |  | parcial: instrumentação e spans locais (C1); envio ao APM na C5 |

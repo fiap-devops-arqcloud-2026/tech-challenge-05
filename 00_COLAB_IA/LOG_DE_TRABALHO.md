@@ -1,10 +1,18 @@
 # Log de trabalho
 
-TL;DR: C0, C1 e C3 concluídas; C2 validada e revisada; C4 com os manifestos validados. Bootstrap e base aplicados segundo o registro de 2026-11-24. Variables gravadas e PR #2 aberto; CI verde em 2026-12-15. A `dev` local e a remota divergiram por um commit de cada lado.
+TL;DR: C0 e C1 concluídas; C2 validada e revisada; C3 com CI verde e imagens no ECR, faltando prova negativa dos gates; C4 com manifestos validados e overlay atualizado. Bootstrap e base aplicados segundo o registro de 2026-11-24. PR #2 mesclado em 2026-12-15, sete workflows verdes, `dev` avançada sobre a `main` sem perda. NAT/EKS/RDS/k8s aguardam a janela única autorizada.
 
 Última atualização: 2026-12-15, Codex.
 
 Formato: entrada nova no topo, sem apagar as anteriores. Cada entrada termina com "Estado p/ próximo agente". Horários em America/Sao_Paulo (UTC-03:00).
+
+## 2026-12-15 20:04 (-03:00) — Codex — PR #2 mesclado, imagens verificadas e branches sincronizadas
+
+Feito: aprovado o PR #2 para C0–C4 após sete workflows verdes no head `afa1735`; merge na `main` em `99497eb`, sem apagar `dev`. Os sete workflows do merge passaram, incluindo os três jobs de publicação no ECR e os três de atualização do GitOps. Leitura no ECR us-east-2 confirmou as imagens de `ngo`, `donation` e `volunteer` com a tag do merge. Os commits `8b178e4`, `62d2711` e `d55ebac` gravaram essa tag no overlay. `dev` avançada por `git merge --ff-only origin/main`, preservando o histórico desde o rebase anterior. O registro local original do Claude (`01f94bf`) está no histórico rebaseado como `5edb08d`, com o mesmo conteúdo. Documento de revisão criado e estado de README, dossiê, plano, pendências e ponteiros atualizado.
+Decisões/Por quê: D-006 — merge commit no PR e sincronização por fast-forward, sem force-push ou exclusão de branch. D-019 — manter NAT, EKS, RDS, k8s e gravação para o dia único autorizado. O parecer aprova o trabalho de C0–C4, não as metas SRE/DR nem C5–C10.
+Arquivos: `00_COLAB_IA/02_TRABALHO/REVISAO_PR_2_2026-12-15_v01.md`, `00_COLAB_IA/{LEIA-PRIMEIRO.md,LOG_DE_TRABALHO.md,PENDENCIAS_E_PROXIMOS_PASSOS.md,PLANO_DE_ACAO.md,DOSSIE_CONTEXTO.md}`, `README.md`, `.claude/CLAUDE.md`; `gitops/overlays/prod/kustomization.yaml` veio dos commits do robô na `main`.
+Descobertas: documento acrescentado ao PR: `docs/requisitos/Escopo-Fase-5-SolidaryTech.md` (`01dbe35`, 2026-11-28); retificado em 2026-12-15 para a janela única, com SLO/SLA/RTO/RPO ainda propostos. F-003 e F-004 resolvidos antes do merge. Três imagens confirmadas no ECR pela AWS CLI; sem deploy no cluster nesta sessão. Fonte: PR #2, Actions, `aws ecr describe-images`, `git log` e testes locais de 2026-12-15.
+Estado p/ o próximo agente: após commitar e enviar este handoff à `dev`, começar por PENDENCIAS e pelo parecer acima. Preparar offline C5–C9 e o roteiro da janela única; consultar AWS por leitura antes do dia marcado. Para cada apply/destroy, apresentar plano salvo e obter autorização específica (P-004). C5–C10 permanecem pendentes; metas SRE e RTO/RPO exigem decisão do usuário (P-006/P-007).
 
 ## 2026-12-15 19:53 (-03:00) — Codex — Correção F-004 verificada offline
 

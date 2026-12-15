@@ -1,6 +1,6 @@
 # Hackathon Fase 5 (SolidaryTech) — contexto para assistentes
 
-TL;DR: C0, C1 e C3 concluídas; C2 validada offline, com bootstrap e base aplicados segundo o registro de 2026-11-24; C4 validada localmente. Variables do GitHub gravadas e PR #2 aberto em 2026-12-15; consultar PENDENCIAS e LOG para o estado atual. O deploy de maior custo e a gravação ocorrerão em um único dia autorizado (D-019).
+TL;DR: C0 e C1 concluídas; C2 validada offline, com bootstrap e base aplicados segundo o registro de 2026-11-24; C3 com CI verde e imagens no ECR, faltando prova negativa dos gates; C4 validada offline e overlay atualizado. PR #2 mesclado em 2026-12-15, `dev` avançada sobre a `main`. Consultar PENDENCIAS e LOG. O deploy de maior custo e a gravação ocorrerão em um único dia autorizado (D-019).
 
 Última atualização: 2026-12-15, Codex.
 

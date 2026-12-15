@@ -1,20 +1,26 @@
 # Pendências e próximos passos
 
-TL;DR: C0, C1 e C3 registradas como concluídas; C2 validada offline, com bootstrap/base aplicados segundo o LOG de 2026-11-24; C4 validada localmente. Variables gravadas, PR #2 em revisão. A `dev` local foi rebaseada sobre a remota sem perda em 2026-12-15. D-019 reserva NAT, EKS, RDS, k8s e gravação para um único dia autorizado, após preparação offline.
+TL;DR: C0 e C1 concluídas; C2 validada offline, com bootstrap/base aplicados segundo o LOG de 2026-11-24; C3 com CI verde e imagens no ECR, faltando prova negativa dos gates; C4 validada offline e com overlay atualizado. PR #2 mesclado em 2026-12-15. `dev` avançada sobre os commits da `main` sem perda. D-019 reserva NAT, EKS, RDS, k8s e gravação para um único dia autorizado, após preparação offline.
 
 Última atualização: 2026-12-15, Codex.
 
-## Revisão do PR #2 e preparação da janela única — 2026-12-15
+## Estado vigente e próximo passo — 2026-12-15
 
-- [x] `dev` local rebaseada sobre `origin/dev` em 2026-12-15: commit de escopo remoto, registro local do Claude e ajuste do teste Terraform preservados. Fonte: `git rebase origin/dev` e `git log`.
-- [x] Revisão inicial do PR: 34 checks `success`, 6 `skipped`, nenhum falho no commit remoto anterior às correções; Variables do GitHub presentes pelos nomes esperados. Fonte: API do GitHub e `gh variable list --json name`, 2026-12-15. O CI deverá rodar de novo após o push das correções.
-- [x] Verificação offline em 2026-12-15: `security-check`, actionlint, shellcheck, `terraform fmt`, `init -backend=false`/`validate`/`test` nas 10 pastas (88/88 após corrigir o isolamento do teste de NAT), Go `test` e `vet`, Python 17/17 e 8/8, GitOps válido (11 objetos) e Compose com tracing (14/14). Fonte: saídas dos comandos locais desta sessão. Achado F-003: o `terraform.tfvars` local com NAT desligado afetava um teste que esperava o default ligado; o teste agora fixa `enable_nat_gateway = true` sem modificar a configuração real.
-- [x] F-004: o CI do head `332bd4b` (2026-12-15) encontrou GO-2026-7051 no caminho SQS → `golang.org/x/net/idna`, antes de v0.64.0. Atualizados `x/net` v0.64.0 e toolchain de build Go 1.27.5; `govulncheck` no contêiner Go 1.27.5 passou com 0 vulnerabilidades chamadas, `go mod verify` e `go test -race` passaram, e o Compose reconstruiu a imagem e concluiu o fluxo com tracing. Fonte: [aviso oficial](https://pkg.go.dev/vuln/GO-2026-7051), job SCA do PR #2 e testes locais de 2026-12-15. Falta confirmar o CI após novo push.
-- [x] O workflow de repositório falhou uma vez ao baixar a imagem do actionlint por desafio de acesso do Docker Hub; repetição só do job pela CLI `gh` passou, sem mudança de código. Fonte: logs do run do PR #2 em 2026-12-15.
-- [ ] Enviar as correções documentais e o teste à `origin/dev`, aguardar o CI do novo head e concluir a revisão do PR #2. Se os gates continuarem verdes, fazer o merge autorizado sem apagar `dev`; conferir os 3 jobs de publicação no ECR e os commits do robô GitOps.
+- [x] PR #2 aprovado para C0–C4 e mesclado na `main` em 2026-12-15 (`99497eb`), sem apagar `dev`. No head `afa1735`, os 7 workflows do PR passaram após a correção F-004; no merge, os 7 workflows passaram novamente. Fonte: [PR #2](https://github.com/fiap-devops-arqcloud-2026/tech-challenge-05/pull/2), GitHub Actions e `git log` de 2026-12-15.
+- [x] Três jobs de publicação no ECR e três jobs do robô GitOps passaram. Consulta de leitura ao ECR confirmou `ngo`, `donation` e `volunteer` com a tag do merge `99497eb23d3a55e80d00e067097de9928ce2b488`; o overlay `gitops/overlays/prod/kustomization.yaml` contém essa tag nas três imagens, após commits `8b178e4`, `62d2711` e `d55ebac`. Fonte: GitHub Actions, AWS CLI `ecr describe-images` e Git, 2026-12-15.
+- [x] `dev` avançada por fast-forward sobre `origin/main` até `d55ebac`; commits locais e remotos anteriores estão no histórico, sem force-push. Fonte: `git merge --ff-only origin/main` e `git log`, 2026-12-15.
 - [ ] Preparar offline C5–C9, roteiro de uma única janela de deploy/gravação, critérios de verificação, planos de retorno e materiais de evidência antes de qualquer apply de NAT/EKS/RDS/k8s (D-019). Definir a data dessa janela (P-010). Um dia de medição não comprova cumprimento de SLO em 30 dias.
 
-## Retomada conferida em 2026-12-15
+## Histórico da revisão do PR #2 — 2026-12-15
+
+- [x] `dev` local rebaseada sobre `origin/dev` em 2026-12-15: documento de escopo remoto e conteúdo do registro local do Claude preservados; o commit original `01f94bf` foi recriado como `5edb08d` pelo rebase, sem perda de conteúdo. Ajuste do teste Terraform também preservado. Fonte: `git rebase origin/dev`, `git log` e `git show`, 2026-12-15.
+- [x] Revisão inicial do PR: 34 checks `success`, 6 `skipped`, nenhum falho no commit remoto anterior às correções; Variables do GitHub presentes pelos nomes esperados. Fonte: API do GitHub e `gh variable list --json name`, 2026-12-15. O CI rodou de novo após as correções e passou, conforme a seção vigente acima.
+- [x] Verificação offline em 2026-12-15: `security-check`, actionlint, shellcheck, `terraform fmt`, `init -backend=false`/`validate`/`test` nas 10 pastas (88/88 após corrigir o isolamento do teste de NAT), Go `test` e `vet`, Python 17/17 e 8/8, GitOps válido (11 objetos) e Compose com tracing (14/14). Fonte: saídas dos comandos locais desta sessão. Achado F-003: o `terraform.tfvars` local com NAT desligado afetava um teste que esperava o default ligado; o teste agora fixa `enable_nat_gateway = true` sem modificar a configuração real.
+- [x] F-004: o CI do head `332bd4b` (2026-12-15) encontrou GO-2026-7051 no caminho SQS → `golang.org/x/net/idna`, antes de v0.64.0. Atualizados `x/net` v0.64.0 e toolchain de build Go 1.27.5; `govulncheck` no contêiner Go 1.27.5 passou com 0 vulnerabilidades chamadas, `go mod verify` e `go test -race` passaram, e o Compose reconstruiu a imagem e concluiu o fluxo com tracing. O CI do head `afa1735` passou. Fonte: [aviso oficial](https://pkg.go.dev/vuln/GO-2026-7051), jobs SCA do PR #2 e testes locais de 2026-12-15.
+- [x] O workflow de repositório falhou uma vez ao baixar a imagem do actionlint por desafio de acesso do Docker Hub; repetição só do job pela CLI `gh` passou, sem mudança de código. Fonte: logs do run do PR #2 em 2026-12-15.
+- [x] Correções enviadas à `origin/dev`, CI reexecutado e aprovado, merge autorizado realizado, publicações e commits GitOps conferidos. Detalhes na seção vigente acima.
+
+## Instantâneo histórico da retomada em 2026-12-15 18:27 (-03:00) — superado pela seção vigente
 
 - [ ] PR #2 `dev` → `main` ainda aberto em 2026-12-15 18:27 -03:00. Fonte: GitHub PR #2; 7 workflows concluídos com sucesso e 40 checks concluídos (34 success, 6 skipped) no commit remoto `01dbe35`.
 - [ ] A `dev` local está em `01f94bf` (registro do Claude sobre Variables e PR) e `origin/dev` em `01dbe35` (documento `docs/requisitos/Escopo-Fase-5-SolidaryTech.md` acrescentado em 2026-11-28). Fonte: `git fetch origin`, `git status --short --branch`, `git log --all` e `git show origin/dev`, executados em 2026-12-15. Há um commit exclusivo de cada lado. Preservar ambos na sincronização; não fazer push que descarte a mudança remota.
@@ -26,7 +32,7 @@ TL;DR: C0, C1 e C3 registradas como concluídas; C2 validada offline, com bootst
 1. [x] Bootstrap aplicado em 2026-11-24 ("Pode fazer o bucket s3"): bucket `solidarytech-tfstate-<conta>-us-east-2-an` (versionado, AES256, os 4 bloqueios públicos, só TLS, `prevent_destroy`), Budget `solidarytech-mensal` (US$ 50, alertas ACTUAL a 50/80/100% e FORECASTED a 100%, para o e-mail informado pelo usuário) e provedor OIDC do GitHub importado (só as tags mudaram). Estado em `phase5/prod/bootstrap.tfstate`. Evidências locais em `02_TRABALHO/validacao-local-bootstrap-2026-11-24/`, ignorada pelo Git.
 2. [x] Base aplicada em 2026-11-24 ("Sim, aplicar a base"), com `enable_nat_gateway = false`: 36 recursos, 0 NAT e 0 EIP, plano seguinte com "No changes". Conteúdo: VPC, endpoints de gateway, 3 ECR, fila com DLQ, tabela, roles do CI e do self-healing. Sem NAT, o custo fixo fica perto de zero. O plano salvo da primeira aplicação foi apresentado e autorizado antes do apply; a situação atual da conta deve ser conferida por leitura.
 3. [x] Variables do repositório gravadas em 2026-11-24 com `scripts/github/set-repo-variables.sh` (5 Variables, a partir das saídas da base).
-4. [ ] PR `dev` → `main` e merge, autorizados pelo usuário em 2026-11-24 ("Sim, publicar") e reiterados em 2026-12-15: [PR #2](https://github.com/fiap-devops-arqcloud-2026/tech-challenge-05/pull/2) aberto; novo CI necessário após as correções da revisão. Fazer merge com `--merge` quando os checks estiverem verdes. Na `main`, os pipelines publicam as 3 imagens no ECR e o robô grava as tags no overlay; verificar o resultado.
+4. [x] [PR #2](https://github.com/fiap-devops-arqcloud-2026/tech-challenge-05/pull/2) mesclado em 2026-12-15 (`99497eb`) após CI verde. As três imagens foram publicadas no ECR e as tags gravadas no overlay pelo robô; ECR e GitOps conferidos por leitura em 2026-12-15.
 5. [ ] Tags de alocação de custo: `activate_cost_allocation_tags = true` no bootstrap, quando as chaves aparecerem no faturamento (até 24 h depois dos primeiros recursos tagueados).
 6. [ ] Dia único de deploy e gravação, a combinar (referência de custo da Fase 4: cerca de US$ 0,41/h em 2026-11-04 com tudo ligado; atualizar antes do uso): NAT ligado na base, `cluster` (EKS, RDS, IRSA), `k8s` e aplicações somente depois de preparar observabilidade e DR offline. Medir, gravar e executar destroy autorizado na ordem inversa no mesmo dia (D-019).
 
@@ -68,7 +74,7 @@ Herdado da implementação para as próximas camadas:
   - [x] Commit da C3 (`721b9bb`) e primeira execução no GitHub (push na `dev`, 2026-11-23). Os 7 workflows passaram: Terraform 11 jobs, cada serviço 5 jobs (publicação e robô pulados, como esperado na `dev`), GitOps, Repositório (3 jobs) e Compose, somando 31 jobs verdes.
   - [ ] Prova de que as barreiras derrubam, numa branch descartável (roteiro em `docs/CI-CD.md`).
   - [x] Depois do apply da base: `scripts/github/set-repo-variables.sh` gravou as cinco Variables em 2026-11-24, segundo o LOG.
-  - [ ] Primeira publicação das três imagens no ECR num push na `main`, após o merge do PR #2; verificar tags e digests.
+  - [x] Primeira publicação das três imagens no ECR no push do merge `99497eb` na `main`, 2026-12-15; tags e digests conferidos por leitura na AWS.
   - Observações: o Trivy acha 8 CRITICAL no Alpine da imagem oficial do Kustomize 5.8.3 (o binário tem 0), usada só em ferramenta com `--network none`; trocar o digest quando sair imagem corrigida. O govulncheck aponta GO-2022-0646 e GO-2022-0635 no aws-sdk-go v1 (S3 Crypto, não chamado; sem correção na v1).
 - [ ] C4 — GitOps (ArgoCD), adiantada em 2026-11-22 enquanto a C2 é revisada e a C3 escrita:
   - [x] `gitops/base/`: Deployments, Services e PDB dos 3 serviços (requests/limits, probes, não root, disco somente leitura), Job `db-schema` PreSync idempotente e gerador de tráfego; `gitops/overlays/prod/` com tags marcadoras.
@@ -76,7 +82,7 @@ Herdado da implementação para as próximas camadas:
   - [x] `apply.sh` do Job testado contra PostgreSQL 17 real, duas vezes (idempotente, troca de senha, menor privilégio).
   - [x] Varredura de segredos aceita o ID da conta só no formato `<conta>.dkr.ecr.` em `gitops/` (o robô do CI grava o registro no overlay).
   - [x] Workflow `gitops-check.yml` rodando `scripts/gitops/validate.sh` (imagens das ferramentas fixadas por digest).
-  - [x] Job do CI que grava `<registro>/solidarytech/<svc>:<sha>` no overlay com commit do robô na `main` (Kustomize 5.8.3, até 5 tentativas com rebase), simulado; roda de verdade só no primeiro push na `main` com as Variables gravadas.
+  - [x] Job do CI que grava `<registro>/solidarytech/<svc>:<sha>` no overlay com commit do robô na `main` (Kustomize 5.8.3, até 5 tentativas com rebase), simulado antes e executado no merge do PR #2 em 2026-12-15.
   - [ ] Teste do gerador de tráfego no Compose (depois da C3, que também usa o Compose e as mesmas portas).
   - [ ] Na AWS (depois do apply autorizado da C2 e das imagens no ECR): `enable_applications = true`, Application Synced/Healthy, Job de schema concluído, fluxo pela rede do cluster.
 - [ ] C5 — Observabilidade e APM.
