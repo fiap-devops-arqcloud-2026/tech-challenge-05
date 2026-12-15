@@ -26,4 +26,5 @@ images:
   newName: 405241726140.dkr.ecr.us-east-2.amazonaws.com/solidarytech/ngo-service
   newTag: 99497eb23d3a55e80d00e067097de9928ce2b488
 - name: solidarytech/volunteer-service
-  newTag: aguardando-primeira-publicacao
+  newName: 405241726140.dkr.ecr.us-east-2.amazonaws.com/solidarytech/volunteer-service
+  newTag: 99497eb23d3a55e80d00e067097de9928ce2b488
