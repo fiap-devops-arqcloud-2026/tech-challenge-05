@@ -21,7 +21,8 @@ resources:
 - ../../base
 images:
 - name: solidarytech/donation-service
-  newTag: aguardando-primeira-publicacao
+  newName: 405241726140.dkr.ecr.us-east-2.amazonaws.com/solidarytech/donation-service
+  newTag: 99497eb23d3a55e80d00e067097de9928ce2b488
 - name: solidarytech/ngo-service
   newName: 405241726140.dkr.ecr.us-east-2.amazonaws.com/solidarytech/ngo-service
   newTag: 99497eb23d3a55e80d00e067097de9928ce2b488
